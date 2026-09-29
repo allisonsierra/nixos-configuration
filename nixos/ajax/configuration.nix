@@ -32,6 +32,14 @@
   boot.extraModulePackages = with config.boot.kernelPackages; [ xpadneo ];
   boot.extraModprobeConfig = "options bluetooth disable_ertm=Y amdgpu ppfeaturemask=0xffffffff";
 
+  # Auto-upgrade
+  system.autoUpgrade = {
+    enable = true;
+    dates = "02:00";
+    randomizedDelaySec = "45min";
+    allowReboot = true;  # Set to true if you want automatic reboots
+  };
+
   # Networking
   networking.hostName = "ajax"; 
   networking.networkmanager.enable = false;
@@ -99,7 +107,7 @@
   # Enable the XFCE Desktop Environment.
   services.xserver.displayManager.lightdm.enable = true;
   services.xserver.desktopManager.xfce.enable = true;
-  programs.thunar.plugins = with pkgs.xfce; [
+  programs.thunar.plugins = with pkgs; [
     thunar-archive-plugin
     thunar-volman
   ];
@@ -247,6 +255,12 @@
     limo
     protontricks
 
+    # Game Emulation
+    snes9x
+    zsnes
+    bsnes-hd
+    higan
+
     # Dev
     git
     rustup
@@ -257,7 +271,7 @@
     starship
     kdePackages.okular
     evince
-    mate.atril
+    atril
     scribus
     libreoffice
 
