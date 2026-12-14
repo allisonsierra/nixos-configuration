@@ -20,6 +20,14 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # Auto-upgrade
+  system.autoUpgrade = {
+    enable = true;
+    dates = "02:00";
+    randomizedDelaySec = "45min";
+    allowReboot = true;  # Set to true if you want automatic reboots
+  };
+
   networking.hostName = "living-room"; # Define your hostname.
 
   # Enable networking
