@@ -132,7 +132,6 @@
     file-roller
 
     #media
-    vdhcoapp # Video Downloadhelper for FF Extension
     mpv
     vlc
 
