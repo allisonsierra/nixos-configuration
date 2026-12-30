@@ -168,6 +168,7 @@
     dnsutils
     mangohud
     mission-center
+    cloud-utils
 
     # Disk usage analyzers
     baobab
@@ -176,6 +177,17 @@
     # Display
     autorandr
     arandr
+
+    # Media Services
+    sabnzbd
+    stash
+    sonarr
+    radarr
+    bazarr
+
+    # Wireless Controller
+    unifi
+
 
     # Dev
     git
