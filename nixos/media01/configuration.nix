@@ -256,7 +256,7 @@
   services.radarr.enable = true;
   services.bazarr.enable = true;
   services.sabnzbd.enable = true;
-  services.unifi.enable = true;
+  #services.unifi.enable = true;
 
 
   # Filesystems
