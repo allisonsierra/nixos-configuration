@@ -259,7 +259,7 @@
     # group = "stash";
     # package = pkgs.stash;
     # dataDir = "/var/lib/stash";
-  };
+  #};
 
   # Filesystems
   #fileSystems."/" =
