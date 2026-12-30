@@ -253,13 +253,14 @@
 
 
   # Stash
-  services.stash = {
-      enable = true;
-      user = "stash";
-      group = "stash";
-      package = pkgs.stash;
-      dataDir = "/var/lib/stash";
-  };
+  services.stash.enable = true;
+  # services.stash = {
+  #   enable = true;
+  #   user = "stash";
+  #   group = "stash";
+  #   package = pkgs.stash;
+  #   dataDir = "/var/lib/stash";
+  # };
 
   # Filesystems
   #fileSystems."/" =
