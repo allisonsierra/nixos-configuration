@@ -178,17 +178,6 @@
     autorandr
     arandr
 
-    # Media Services
-    sabnzbd
-    stash
-    sonarr
-    radarr
-    bazarr
-
-    # Wireless Controller
-    unifi
-
-
     # Dev
     git
     rustup
@@ -260,6 +249,13 @@
     # package = pkgs.stash;
     # dataDir = "/var/lib/stash";
   #};
+
+  services.sonarr.enable = true;
+  services.radarr.enable = true;
+  services.bazarr.enable = true;
+  services.sabnzbd.enable = true;
+  services.unifi.enable = true;
+
 
   # Filesystems
   #fileSystems."/" =
