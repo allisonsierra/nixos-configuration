@@ -249,6 +249,7 @@
     package = pkgs.stash;
     dataDir = "/var/lib/stash";
     username = "admin";
+    passwordFile = "/home/stash/.stashword"
   };
 
   services.sonarr.enable = true;
