@@ -33,4 +33,4 @@ clean-nixos-boot:
 clean-nixos-gcroots:
   sudo rm -rf /nix/var/nix/gcroots/auto/*
 
-clean-nixos-full: update-nixos upgrade-nixos clean-nixos-gcroots clean-nixos-boot clean-nixos
+clean-nixos-full: upgrade-nixos clean-nixos-gcroots clean-nixos-boot clean-nixos
