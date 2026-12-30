@@ -13,10 +13,13 @@ deploy-starship:
   cp home/.config/starship.toml ~/.config/starship.toml
 
 
-update-nixos:
-  sudo nix-channel --update
+alias update := upgrade-nixos
+alias upgrade := upgrade-nixos
 
 upgrade-nixos:
+  # https://channels.nixos.org/
+  # nix-channel --add https://channels.nixos.org/nixos-<version> nixos
+  sudo nix-channel --update
   sudo nix-env --upgrade --always
   sudo nixos-rebuild switch --upgrade 
 

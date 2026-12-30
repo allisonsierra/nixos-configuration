@@ -24,6 +24,9 @@
             just
             nixfmt-rfc-style
           ];
+          shellHook = ''
+            $SHELL
+          '';
         };
       }
     );
