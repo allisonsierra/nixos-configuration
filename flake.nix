@@ -25,7 +25,7 @@
             nixfmt-rfc-style
           ];
           shellHook = ''
-            $SHELL
+            exec zsh
           '';
         };
       }
