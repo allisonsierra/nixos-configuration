@@ -249,7 +249,8 @@
     package = pkgs.stash;
     dataDir = "/var/lib/stash";
     username = "admin";
-    passwordFile = "/home/stash/.stashword";
+    passwordFile = "/home/stash/.stash-word";
+    jwtSecretKeyFile = "/home/stash/.stash-jwtkeyfile";
   };
 
   services.sonarr.enable = true;
