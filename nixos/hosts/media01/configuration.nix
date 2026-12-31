@@ -17,6 +17,8 @@
   imports = [ 
     (modulesPath + "/profiles/qemu-guest.nix")
     ./hardware-configuration.nix
+    ./imports/coredns-caching.nix
+    ./imports/localization.nix
   ];
 
   # Bootloader.
@@ -47,44 +49,6 @@
   } ];
   networking.defaultGateway = "172.16.1.1";
   networking.nameservers = ["127.0.0.1" "4.2.2.2" "8.8.8.8"];
-
-  # Local DNS caching
-  services.coredns.enable = true;
-  services.coredns.config =
-  ''
-    . {
-      # Cloudflare and Google
-      forward . 1.1.1.1 1.0.0.1 8.8.8.8 8.8.4.4
-      cache
-    }
-
-    # Returns 127.0.0.1 for any .local address
-    # TODO: 
-    # local {
-    #   template IN A  {
-    #       answer "{{ .Name }} 0 IN A 127.0.0.1"
-    #   }
-    }
-  '';
-
-
-  # Set your time zone.
-  time.timeZone = "America/New_York";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
-  };
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
@@ -260,6 +224,8 @@
   services.bazarr.enable = true;
   services.sabnzbd.enable = true;
   #services.unifi.enable = true;
+
+  services.nginx.enable = true;
 
 
   # Filesystems
