@@ -8,7 +8,7 @@ _default:
 
 deploy-nixos name:
   sudo cp nixos/hosts/{{name}}/*.nix /etc/nixos/
-  sudo cp nixos/imports/ /etc/nixos/
+  sudo cp -r nixos/imports/ /etc/nixos/
   sudo nixos-rebuild switch
 
 deploy-starship:
