@@ -4,8 +4,6 @@ set export
 _default:
   @just --list
 
-
-
 deploy-nixos name:
   sudo cp nixos/hosts/{{name}}/*.nix /etc/nixos/
   sudo cp -r nixos/imports/ /etc/nixos/
@@ -14,7 +12,7 @@ deploy-nixos name:
 deploy-starship:
   cp home/.config/starship.toml ~/.config/starship.toml
 
-
+alias deploy := deploy-nixos
 alias update := upgrade-nixos
 alias upgrade := upgrade-nixos
 

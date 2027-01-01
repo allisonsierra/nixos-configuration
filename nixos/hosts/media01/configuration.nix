@@ -17,8 +17,13 @@
   imports = [ 
     (modulesPath + "/profiles/qemu-guest.nix")
     ./hardware-configuration.nix
+    ./imports/common.nix
     ./imports/coredns-caching.nix
+    ./imports/dwm-xfce.nix
+    ./imports/fonts.nix
     ./imports/localization.nix
+    ./imports/users-groups.nix
+    
   ];
 
   # Bootloader.
@@ -38,6 +43,9 @@
   networking.hostName = "media01"; 
   networking.networkmanager.enable = true;
 
+  # Enable the OpenSSH daemon.
+  services.openssh.enable = true;
+
   # Open ports in the firewall.
    networking.firewall.allowedTCPPorts = [ 22 ];
   # networking.firewall.allowedUDPPorts = [ ... ];
@@ -50,23 +58,6 @@
   networking.defaultGateway = "172.16.1.1";
   networking.nameservers = ["127.0.0.1" "4.2.2.2" "8.8.8.8"];
 
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
-
-  # Enable the XFCE Desktop Environment.
-  services.xserver.displayManager.lightdm.enable = true;
-  services.xserver.desktopManager.xfce.enable = true;
-  programs.thunar.plugins = with pkgs; [
-    thunar-archive-plugin
-    thunar-volman
-  ];
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
-
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
@@ -76,39 +67,6 @@
     alsa.support32Bit = true;
     pulse.enable = true;
   };
-
-  # Keyring
-  security.pam.services.lightdm.enableGnomeKeyring = true;
-  services.gnome.gnome-keyring.enable = true;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.allie = {
-    isNormalUser = true;
-    description = "Allie Sierra";
-    extraGroups = [ 
-        "networkmanager" 
-        "wheel" 
-        "mlocate"
-        "libvirtd"
-        "media"
-    ];
-    shell = pkgs.zsh;
-    packages = with pkgs; [
-    #  thunderbird
-    ];
-    
-  };
-
-  users.groups.media.gid = 948;
-
-  # zsh
-  programs.zsh.enable = true;
-
-  # Install firefox.
-  programs.firefox.enable = true;
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -177,33 +135,10 @@
     # Media
     vlc
     mpv
+    handbrake
+    ristretto
 
   ];
-
-  # Fonts
-  fonts.packages = with pkgs; [
-    montserrat
-    nerd-fonts.fira-code
-    nerd-fonts.fira-mono
-    nerd-fonts.hack
-    noto-fonts
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
-    liberation_ttf
-  ];
-
-  # Nix Configuration
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
-  # List services that you want to enable:
-  services.locate.enable = true;
-
-  # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
-
 
   # Stash
   services.stash = {
@@ -223,6 +158,7 @@
   services.radarr.enable = true;
   services.bazarr.enable = true;
   services.sabnzbd.enable = true;
+  services.jellfyin.enable = true;
   #services.unifi.enable = true;
 
   services.nginx.enable = true;
