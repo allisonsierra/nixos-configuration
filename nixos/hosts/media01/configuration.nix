@@ -158,7 +158,7 @@
   services.radarr.enable = true;
   services.bazarr.enable = true;
   services.sabnzbd.enable = true;
-  services.jellfyin.enable = true;
+  services.jellyfin.enable = true;
   #services.unifi.enable = true;
 
   services.nginx = {
