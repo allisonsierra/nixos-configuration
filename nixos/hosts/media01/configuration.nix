@@ -211,7 +211,7 @@
     options = [
       "rw"
       "relatime"
-    ]
+    ];
   };
 
   fileSystems."/mnt/argos/rw/misc" =
@@ -220,7 +220,7 @@
     options = [
       "rw"
       "relatime"
-    ]
+    ];
   };
 
   fileSystems."/mnt/argos/rw/video" =
@@ -229,7 +229,7 @@
     options = [
       "rw"
       "relatime"
-    ]
+    ];
   };
 #
   #fileSystems."/games" =
