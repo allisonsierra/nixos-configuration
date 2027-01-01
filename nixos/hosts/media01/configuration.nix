@@ -223,10 +223,20 @@
     ];
   };
 
-  fileSystems."/mnt/argos/rw/video" =
+  fileSystems."/mnt/media01/video" =
   { device = "media01-video";
     fsType = "virtiofs";
     options = [
+      "rw"
+      "relatime"
+    ];
+  };
+
+  fileSystems."/mnt/argos/rw/video/Television" =
+  { device = "/mnt/media01/video/Television";
+    fsType = "virtiofs";
+    options = [
+      "bind"
       "rw"
       "relatime"
     ];
