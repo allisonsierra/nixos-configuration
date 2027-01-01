@@ -20,10 +20,10 @@
     ./imports/common.nix
     ./imports/coredns-caching.nix
     ./imports/dwm-xfce.nix
+    ./imports/extra-hosts.nix
     ./imports/fonts.nix
     ./imports/localization.nix
     ./imports/users-groups.nix
-    
   ];
 
   # Bootloader.
@@ -161,14 +161,75 @@
   services.jellfyin.enable = true;
   #services.unifi.enable = true;
 
-  services.nginx.enable = true;
+  services.nginx = {
+    enable = true;
+    recommendedProxySettings = true;
+
+    virtualHosts."jellyfin" = {
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:8096";
+      };
+
+    virtualHosts."radarr" = {
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:7878";
+      };
+    };
+
+    virtualHosts."sonarr" = {
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:8989";
+      };
+    };
+
+    virtualHosts."sabnzbd" = {
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:8085";
+      };
+    };
+
+    virtualHosts."stash" = {
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:9999";
+      };
+    };
+
+    virtualHosts."bazarr" = {
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:6767";
+      };
+    };
+    
+  };
 
 
   # Filesystems
-  #fileSystems."/" =
-  #  { device = "/dev/disk/by-uuid/188e2f2e-ae22-40b6-80f2-89b4d953b1ba";
-  #    fsType = "ext4";
-  #  };
+  fileSystems."/mnt/argos/rw/video" =
+  { device = "media02-video";
+    fsType = "virtiofs";
+    options = [
+      "rw"
+      "relatime"
+    ]
+  };
+
+  fileSystems."/mnt/argos/rw/misc" =
+  { device = "media02-misc";
+    fsType = "virtiofs";
+    options = [
+      "rw"
+      "relatime"
+    ]
+  };
+
+  fileSystems."/mnt/argos/rw/video" =
+  { device = "media01-video";
+    fsType = "virtiofs";
+    options = [
+      "rw"
+      "relatime"
+    ]
+  };
 #
   #fileSystems."/games" =
   #  { device = "/dev/disk/by-uuid/aa945901-50ba-455f-8b1a-3cb13af46693";
