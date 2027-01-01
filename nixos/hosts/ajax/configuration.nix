@@ -16,6 +16,13 @@
 {
   imports =
     [ (modulesPath + "/installer/scan/not-detected.nix")
+      ./imports/common.nix
+      ./imports/coredns-caching.nix
+      ./imports/dwm-xfce.nix
+      ./imports/extra-hosts.nix
+      ./imports/fonts.nix
+      ./imports/localization.nix
+      ./imports/users-groups.nix
     ];
 
   # Bootloader.
@@ -44,6 +51,9 @@
   networking.hostName = "ajax"; 
   networking.networkmanager.enable = false;
 
+  # Enable the OpenSSH daemon.
+  services.openssh.enable = true;
+
   # Open ports in the firewall.
    networking.firewall.allowedTCPPorts = [ 22 ];
   # networking.firewall.allowedUDPPorts = [ ... ];
@@ -62,61 +72,6 @@
   } ];
   networking.defaultGateway = "172.16.1.1";
   networking.nameservers = ["127.0.0.1" "4.2.2.2" "8.8.8.8"];
-
-  # Local DNS caching
-  services.coredns.enable = true;
-  services.coredns.config =
-  ''
-    . {
-      # Cloudflare and Google
-      forward . 1.1.1.1 1.0.0.1 8.8.8.8 8.8.4.4
-      cache
-    }
-
-    # Returns 127.0.0.1 for any .local address
-    # TODO: 
-    # local {
-    #   template IN A  {
-    #       answer "{{ .Name }} 0 IN A 127.0.0.1"
-    #   }
-    }
-  '';
-
-
-  # Set your time zone.
-  time.timeZone = "America/New_York";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
-  };
-
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
-
-  # Enable the XFCE Desktop Environment.
-  services.xserver.displayManager.lightdm.enable = true;
-  services.xserver.desktopManager.xfce.enable = true;
-  programs.thunar.plugins = with pkgs; [
-    thunar-archive-plugin
-    thunar-volman
-  ];
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
 
   # See https://nixos.wiki/wiki/Nvidia for details on the config below
 
@@ -153,39 +108,6 @@
     alsa.support32Bit = true;
     pulse.enable = true;
   };
-
-  # Keyring
-  security.pam.services.lightdm.enableGnomeKeyring = true;
-  services.gnome.gnome-keyring.enable = true;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.allie = {
-    isNormalUser = true;
-    description = "Allie Sierra";
-    extraGroups = [ 
-        "networkmanager" 
-        "wheel" 
-        "mlocate"
-        "libvirtd"
-        "media"
-    ];
-    shell = pkgs.zsh;
-    packages = with pkgs; [
-    #  thunderbird
-    ];
-    
-  };
-
-  users.groups.media.gid = 948;
-
-  # zsh
-  programs.zsh.enable = true;
-
-  # Install firefox.
-  programs.firefox.enable = true;
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
 
   # Steam
   programs.steam = {
@@ -326,25 +248,6 @@
     google-fonts
   ];
 
-  # Fonts
-  fonts.packages = with pkgs; [
-    montserrat
-    nerd-fonts.fira-code
-    nerd-fonts.fira-mono
-    nerd-fonts.hack
-    noto-fonts
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
-    liberation_ttf
-    monaspace
-    cozette
-    atkinson-hyperlegible-next
-    atkinson-hyperlegible-mono
-    corefonts
-    ibm-plex
-    adwaita-fonts
-  ];
-
   # Enable Bluetooth
   hardware.bluetooth = {
     enable = true;
@@ -365,24 +268,8 @@
 
   hardware.xpadneo.enable = true; # Enable the xpadneo driver for Xbox One wireless controllers
 
-
-
-  # Nix Configuration
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
-  # List services that you want to enable:
-  services.locate.enable = true;
-
   # Corsair RGB Management
   services.hardware.openrgb.enable = true;
-
-  # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
-
-  
 
   # Filesystems
   fileSystems."/" =

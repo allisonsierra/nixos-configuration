@@ -10,6 +10,11 @@
         "mlocate"
         "libvirtd"
         "media"
+        "jellyfin"
+        "sonarr"
+        "sabnzbd"
+        "bazarr"
+        "stash"
     ];
     shell = pkgs.zsh;
     packages = with pkgs; [
