@@ -14,7 +14,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    /imports/common.nix
+    ./imports/common.nix
     ./imports/coredns-caching.nix
     ./imports/dwm-xfce.nix
     ./imports/extra-hosts.nix
