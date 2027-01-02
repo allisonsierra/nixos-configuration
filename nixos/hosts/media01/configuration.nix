@@ -163,7 +163,7 @@
   services.sabnzbd = {
     enable = true;
     allowConfigWrite = true;
-  }
+  };
 
   services.nginx = {
     enable = true;
