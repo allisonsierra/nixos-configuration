@@ -154,7 +154,7 @@
     
   };
 
-  services.sonarr.enable = false;
+  services.sonarr.enable = true;
   services.radarr.enable = true;
   services.bazarr.enable = true;
   services.jellyfin.enable = true;
