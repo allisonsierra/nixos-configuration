@@ -241,42 +241,15 @@
       "relatime"
     ];
   };
-#
-  #fileSystems."/games" =
-  #  { device = "/dev/disk/by-uuid/aa945901-50ba-455f-8b1a-3cb13af46693";
-  #    fsType = "ext4";
-  #  };
-#
-  #fileSystems."/boot" =
-  #  { device = "/dev/disk/by-uuid/60D4-430E";
-  #    fsType = "vfat";
-  #    options = [ "fmask=0077" "dmask=0077" ];
-  #  };
-#
-  #fileSystems."/mount/media01" =
-  #  { device = "/dev/disk/by-uuid/2b62aa5a-f95a-4de6-82f6-2561d42b09cd";
-  #    fsType = "ext4";
-  #  };
-#
-  #fileSystems."/mount/media02" =
-  #  { device = "/dev/disk/by-uuid/ebea71ad-d3a8-434a-bb02-abe13862d550";
-  #    fsType = "ext4";
-  #  };
-#
-  #fileSystems."/mount/data01" =
-  #  { device = "/dev/disk/by-uuid/65987a3d-f097-4612-9092-3db0591b9ffd";
-  #    fsType = "ext4";
-  #  };
-#
-  #fileSystems."/mount/data02" =
-  #  { device = "/dev/disk/by-uuid/8a3ca63a-a06a-4d75-a513-6dee778a85a2";
-  #    fsType = "ext4";
-  #  };
-#
-  #swapDevices =
-  #  [ { device = "/dev/disk/by-uuid/de4a1080-a8ec-4593-9429-d04b615c31f6"; }
-  #  ];
-#
+
+  fileSystems."/var/lib/sabnzbd/Downloads" =
+  { device = "/dev/vdc1";
+    fsType = "ext4";
+    options = [
+      "rw"
+      "relatime"
+    ];
+  };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
